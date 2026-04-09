@@ -1,0 +1,59 @@
+<div class="page-card">
+
+  <!-- WELCOME SCREEN -->
+  <ng-container *ngIf="!showChatScreen; else chatScreen">
+    <div class="hero">
+      <p class="small-title">Welcome To</p>
+      <h1>Ai Smart Search</h1>
+      <h2>For Business Technology</h2>
+
+      <div class="top-links">
+        <a href="javascript:void(0)">Business Teams with only assets approved for usage</a>
+        <a href="javascript:void(0)">Investment Decision Makers</a>
+        <a href="javascript:void(0)">Duplicate Analysis</a>
+      </div>
+
+      <p class="subtext">
+        Discover the benefits of a tailored approach to asset Management,
+      </p>
+      <p class="subtext">Where Optimization meets innovation</p>
+    </div>
+
+    <div class="search-row">
+      <input [(ngModel)]="question" placeholder="Search here..." />
+      <button (click)="send()">Send</button>
+    </div>
+
+    <div class="feature-grid">
+      <div class="feature-card" *ngFor="let item of featureCards">
+        <div class="feature-icon">✻</div>
+        <div class="feature-title">{{ item }}</div>
+      </div>
+    </div>
+  </ng-container>
+
+  <!-- CHAT SCREEN -->
+  <ng-template #chatScreen>
+    <div class="chat-page">
+      <button class="back-btn" (click)="backToWelcome()">Back</button>
+
+      <div class="chat-list">
+        <div
+          class="chat-message"
+          *ngFor="let item of messages"
+          [class.user-box]="item.type === 'user'"
+          [class.bot-box]="item.type === 'bot'"
+        >
+          <div class="msg-time">{{ item.time }}</div>
+          <div class="msg-text">{{ item.text }}</div>
+        </div>
+      </div>
+
+      <div class="bottom-chat-box">
+        <input [(ngModel)]="question" placeholder="Type here..." />
+        <button (click)="send()">Chat</button>
+      </div>
+    </div>
+  </ng-template>
+
+</div>

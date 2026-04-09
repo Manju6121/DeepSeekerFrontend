@@ -1,0 +1,16 @@
+<div class="login-page">
+  <div class="login-card">
+    <h1>AISmartSearch</h1>
+    <h2>Enter your login credentials</h2>
+
+    <label>Email:</label>
+    <input type="email" [(ngModel)]="email" placeholder="ajith@gmail.com" />
+
+    <label>Password:</label>
+    <input type="password" [(ngModel)]="password" placeholder="Enter password" />
+
+    <button (click)="login()" [disabled]="isLoading">
+      {{ isLoading ? 'Loading...' : 'Submit' }}
+    </button>
+  </div>
+</div>

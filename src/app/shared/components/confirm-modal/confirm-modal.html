@@ -1,0 +1,10 @@
+<div class="modal-backdrop">
+  <div class="confirm-card">
+    <h3>{{ title }}</h3>
+    <p>{{ message }}</p>
+    <div class="actions">
+      <button (click)="confirmed.emit()">Yes</button>
+      <button class="secondary" (click)="cancelled.emit()">Cancel</button>
+    </div>
+  </div>
+</div>

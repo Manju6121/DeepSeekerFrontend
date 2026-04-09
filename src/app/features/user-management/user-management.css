@@ -1,0 +1,189 @@
+.page-card {
+  border-radius: 28px;
+  padding: 26px;
+}
+
+.top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.top-filters {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: center;
+  font-size: 14px;
+  color: #475569;
+}
+
+.top-filters span,
+.top-filters label {
+  background: rgba(79, 70, 229, 0.06);
+  border: 1px solid rgba(79, 70, 229, 0.08);
+  border-radius: 999px;
+  padding: 8px 12px;
+}
+
+.actions-top {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.actions-top input,
+.modal-card input,
+.modal-card select,
+.modal-card textarea {
+  padding: 12px 14px;
+  border: 1px solid rgba(148, 163, 184, 0.32);
+  border-radius: 14px;
+  background: #fff;
+}
+
+.actions-top input {
+  min-width: 220px;
+}
+
+.add-btn,
+.set-rule-btn,
+.edit-btn,
+.icon-edit-btn,
+.save-btn {
+  background: linear-gradient(135deg, #4f46e5, #06b6d4);
+  color: white;
+  border: none;
+  box-shadow: 0 14px 24px rgba(79, 70, 229, 0.18);
+}
+
+.delete-btn,
+.icon-delete-btn,
+.cancel-btn {
+  background: linear-gradient(135deg, #ef4444, #f97316);
+  color: white;
+  border: none;
+}
+
+.add-btn,
+.set-rule-btn,
+.edit-btn,
+.delete-btn,
+.save-btn,
+.cancel-btn {
+  border-radius: 14px;
+  padding: 11px 16px;
+  font-weight: 700;
+}
+
+.tab-buttons {
+  display: flex;
+  gap: 12px;
+  margin: 14px 0 16px;
+  flex-wrap: wrap;
+}
+
+.tab-btn {
+  border: 1px solid transparent;
+  border-radius: 16px;
+  padding: 12px 18px;
+  color: #475569;
+  font-weight: 800;
+  background: rgba(226, 232, 240, 0.58);
+}
+
+.admin-btn,
+.role-btn {
+  background: rgba(226, 232, 240, 0.58);
+}
+
+.active-tab {
+  color: #fff;
+  background: linear-gradient(135deg, #4f46e5, #06b6d4);
+  box-shadow: 0 16px 26px rgba(79, 70, 229, 0.2);
+}
+
+.set-rule-row {
+  margin-bottom: 16px;
+}
+
+.edit-btn,
+.delete-btn {
+  margin-right: 8px;
+}
+
+.icon-edit-btn,
+.icon-delete-btn {
+  border-radius: 12px;
+  width: 36px;
+  height: 36px;
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.4);
+  backdrop-filter: blur(6px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  padding: 18px;
+}
+
+.modal-card {
+  width: 100%;
+  max-width: 500px;
+  background: rgba(255, 255, 255, 0.94);
+  border-radius: 24px;
+  padding: 28px;
+  box-shadow: 0 30px 70px rgba(15, 23, 42, 0.22);
+  border: 1px solid rgba(255, 255, 255, 0.72);
+}
+
+.modal-card h2 {
+  text-align: center;
+  margin: 0 0 18px;
+  font-size: 28px;
+  font-weight: 800;
+}
+
+.modal-card label {
+  display: block;
+  margin-top: 12px;
+  margin-bottom: 8px;
+  font-weight: 700;
+  color: #334155;
+}
+
+.modal-card input,
+.modal-card select,
+.modal-card textarea {
+  width: 100%;
+  resize: vertical;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.save-btn,
+.cancel-btn {
+  flex: 1;
+}
+
+@media (max-width: 700px) {
+  .page-card {
+    padding: 18px;
+  }
+
+  .modal-actions {
+    flex-direction: column;
+  }
+}

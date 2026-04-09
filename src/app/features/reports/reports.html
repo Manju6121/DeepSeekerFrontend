@@ -1,0 +1,30 @@
+<div class="page-card">
+  <h2>Reports</h2>
+
+  <div class="cards" *ngIf="summary">
+    <div class="report-card">
+      <h4>Total Assets</h4>
+      <p>{{ summary.totalAssets }}</p>
+    </div>
+    <div class="report-card">
+      <h4>Total Users</h4>
+      <p>{{ summary.totalUsers }}</p>
+    </div>
+    <div class="report-card">
+      <h4>Admins</h4>
+      <p>{{ summary.adminCount }}</p>
+    </div>
+    <div class="report-card">
+      <h4>Privileged Users</h4>
+      <p>{{ summary.privilegedUserCount }}</p>
+    </div>
+    <div class="report-card">
+      <h4>Report Viewers</h4>
+      <p>{{ summary.reportViewerCount }}</p>
+    </div>
+    <div class="report-card">
+      <h4>Operational Assets</h4>
+      <p>{{ summary.operationalAssets }}</p>
+    </div>
+  </div>
+</div>

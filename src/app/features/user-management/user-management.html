@@ -1,0 +1,163 @@
+<div class="page-card">
+  <div class="top-bar">
+    <div class="top-filters" *ngIf="activeTab === 'admin'">
+      <span>Filter:</span>
+      <label>
+        <input type="radio" name="filter" value="" [(ngModel)]="privilegeFilter" (change)="loadUsers()" />
+        All({{ users.length }})
+      </label>
+      <label>
+        <input type="radio" name="filter" value="Admin" [(ngModel)]="privilegeFilter" (change)="loadUsers()" />
+        Admin
+      </label>
+      <label>
+        <input type="radio" name="filter" value="Privileged User" [(ngModel)]="privilegeFilter" (change)="loadUsers()" />
+        Privileged User
+      </label>
+      <label>
+        <input type="radio" name="filter" value="Report viewer" [(ngModel)]="privilegeFilter" (change)="loadUsers()" />
+        Report viewer
+      </label>
+    </div>
+
+    <div class="actions-top">
+      <button class="add-btn" *ngIf="activeTab === 'admin'" (click)="openAddModal()">Add User</button>
+      <input
+        *ngIf="activeTab === 'admin'"
+        [(ngModel)]="searchText"
+        type="text"
+        placeholder="Search"
+        (keyup.enter)="onSearch()"
+      />
+    </div>
+  </div>
+
+  <div class="tab-buttons">
+    <button
+      class="tab-btn admin-btn"
+      [class.active-tab]="activeTab === 'admin'"
+      (click)="setTab('admin')"
+    >
+      Admin Access
+    </button>
+
+    <button
+      class="tab-btn role-btn"
+      [class.active-tab]="activeTab === 'role'"
+      (click)="setTab('role')"
+    >
+      Role Setting
+    </button>
+  </div>
+
+  <div *ngIf="activeTab === 'role'" class="set-rule-row">
+    <button class="set-rule-btn" (click)="openSetRuleModal()">Set Rule</button>
+  </div>
+
+  <!-- ADMIN ACCESS TABLE -->
+  <div *ngIf="activeTab === 'admin'" class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Sr No</th>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Place</th>
+          <th>Privilege</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let user of users; let i = index">
+          <td>{{ i + 1 }}</td>
+          <td>{{ user.name }}</td>
+          <td>{{ user.email }}</td>
+          <td>{{ user.place }}</td>
+          <td>{{ user.privilege }}</td>
+          <td>
+            <button class="edit-btn" (click)="openEditModal(user)">Edit</button>
+            <button class="delete-btn" (click)="deleteUser(user.id)">Delete</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ROLE SETTING TABLE -->
+  <div *ngIf="activeTab === 'role'" class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Persona</th>
+          <th>Rule</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let item of roleSettings">
+          <td>{{ item.persona }}</td>
+          <td>{{ item.rule }}</td>
+          <td>
+            <button class="icon-edit-btn" (click)="openEditRoleModal(item)">✎</button>
+            <button class="icon-delete-btn" (click)="deleteRoleSetting(item.id)">🗑</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- USER MODAL -->
+<div class="modal-backdrop" *ngIf="showUserModal">
+  <div class="modal-card">
+    <h2>{{ isEditMode ? 'Edit User' : 'Register Form' }}</h2>
+
+    <label>Name</label>
+    <input [(ngModel)]="form.name" />
+
+    <label>Email</label>
+    <input [(ngModel)]="form.email" />
+
+    <label>Password</label>
+    <input [(ngModel)]="form.password" type="password" />
+
+    <label>Place</label>
+    <input [(ngModel)]="form.place" />
+
+    <label>Authorize</label>
+    <select [(ngModel)]="form.privilege">
+      <option value="Admin">Admin</option>
+      <option value="Privileged User">Privileged User</option>
+      <option value="Report viewer">Report viewer</option>
+    </select>
+
+    <div class="modal-actions">
+      <button class="save-btn" (click)="saveUser()">
+        {{ isEditMode ? 'Update' : 'Register' }}
+      </button>
+      <button class="cancel-btn" (click)="closeModal()">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- ROLE SETTING MODAL -->
+<div class="modal-backdrop" *ngIf="showRoleModal">
+  <div class="modal-card">
+    <h2>{{ isRoleEditMode ? 'Edit Rule' : 'Set Rule' }}</h2>
+
+    <label>Persona</label>
+    <input [(ngModel)]="roleForm.persona" />
+
+    <label>Rule</label>
+    <textarea [(ngModel)]="roleForm.rule" rows="5"></textarea>
+
+    <div class="modal-actions">
+      <button class="save-btn" (click)="saveRoleSetting()">
+        {{ isRoleEditMode ? 'Update' : 'Save' }}
+      </button>
+      <button class="cancel-btn" (click)="closeRoleModal()">Cancel</button>
+    </div>
+  </div>
+</div>

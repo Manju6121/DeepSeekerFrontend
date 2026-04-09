@@ -1,0 +1,32 @@
+<div class="page-card">
+  <div class="page-header">
+    <div>
+      <h2>Capacity Mapping</h2>
+      <p>Map assets to predefined list of capabilities</p>
+    </div>
+    <input [(ngModel)]="searchText" placeholder="Search" (keyup.enter)="load()" />
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Empire Id</th>
+          <th>Name</th>
+          <th>Description</th>
+          <th>Original Capability</th>
+          <th>Recommended Capability</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let item of items">
+          <td>{{ item.empireId }}</td>
+          <td>{{ item.name }}</td>
+          <td>{{ item.description }}</td>
+          <td>{{ item.originalCapability || '-' }}</td>
+          <td><span class="cap-pill">{{ item.recommendedCapability }}</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

@@ -1,0 +1,65 @@
+.login-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 28px;
+  background:
+    radial-gradient(circle at top left, rgba(79, 70, 229, 0.22), transparent 28%),
+    radial-gradient(circle at bottom right, rgba(14, 165, 233, 0.18), transparent 22%),
+    linear-gradient(135deg, #eef4ff 0%, #f7fbff 45%, #eef2f7 100%);
+}
+
+.login-card {
+  width: 100%;
+  max-width: 440px;
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  border-radius: 28px;
+  padding: 34px 30px;
+  box-shadow: 0 26px 60px rgba(15, 23, 42, 0.16);
+}
+
+.login-card h1 {
+  margin: 0 0 8px;
+  text-align: center;
+  font-size: 34px;
+  font-weight: 800;
+  color: #111827;
+}
+
+.login-card h2 {
+  margin: 0 0 26px;
+  text-align: center;
+  font-size: 16px;
+  font-weight: 500;
+  color: #64748b;
+}
+
+.login-card label {
+  display: block;
+  margin: 14px 0 8px;
+  font-weight: 700;
+  color: #334155;
+}
+
+.login-card input {
+  width: 100%;
+  padding: 13px 14px;
+  border: 1px solid rgba(148, 163, 184, 0.32);
+  border-radius: 14px;
+  background: rgba(248, 250, 252, 0.98);
+}
+
+.login-card button {
+  width: 100%;
+  margin-top: 24px;
+  padding: 14px;
+  border: none;
+  border-radius: 16px;
+  font-weight: 800;
+  color: #fff;
+  background: linear-gradient(135deg, #4f46e5, #06b6d4);
+  box-shadow: 0 16px 28px rgba(79, 70, 229, 0.24);
+}

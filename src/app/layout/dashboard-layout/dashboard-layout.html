@@ -1,0 +1,20 @@
+<div class="dashboard-shell">
+  <aside class="sidebar">
+    <div class="brand">☰ AI Search</div>
+
+    <nav>
+      <a routerLink="/home" routerLinkActive="active">Home</a>
+      <a routerLink="/assets" routerLinkActive="active">Assets</a>
+      <a routerLink="/enrich-description" routerLinkActive="active">Enrich Description</a>
+      <a routerLink="/capacity-mapping" routerLinkActive="active">Capacity Mapping</a>
+      <a routerLink="/reports" routerLinkActive="active">Reports</a>
+      <a routerLink="/user-management" routerLinkActive="active">User Management</a>
+    </nav>
+
+    <button class="logout-btn" (click)="logout()">Log Out</button>
+  </aside>
+
+  <main class="main-content">
+    <router-outlet></router-outlet>
+  </main>
+</div>

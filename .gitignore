@@ -42,3 +42,11 @@ __screenshots__/
 # System files
 .DS_Store
 Thumbs.db
+.vs/
+bin/
+obj/
+*.user
+*.suo
+*.cache
+TestResults/
+*.log

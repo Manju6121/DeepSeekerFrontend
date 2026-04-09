@@ -1,0 +1,46 @@
+<div class="page-card">
+  <div class="page-header">
+    <div>
+      <h2>Assets</h2>
+      <p>Explore your assets effortlessly with our comprehensive list</p>
+    </div>
+
+    <div class="filter-row">
+      <input [(ngModel)]="searchText" placeholder="Search" />
+      <button (click)="filter()">Filter</button>
+    </div>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Empire Id</th>
+          <th>Name</th>
+          <th>Description</th>
+          <th>Status</th>
+          <th>Capability</th>
+          <th>Portfolio</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let asset of assets">
+          <td>{{ asset.empireId }}</td>
+          <td>{{ asset.name }}</td>
+          <td>{{ asset.description }}</td>
+          <td>
+            <span class="status-pill">{{ asset.status }}</span>
+          </td>
+          <td>{{ asset.capability || '-' }}</td>
+          <td>{{ asset.portfolio }}</td>
+          <td>
+            <button class="action-btn" title="View" (click)="viewAsset(asset)">
+              <span class="eye-icon">👁</span>
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

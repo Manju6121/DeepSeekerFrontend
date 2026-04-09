@@ -1,0 +1,38 @@
+<div class="page-card">
+  <div class="page-header">
+    <div>
+      <h2>Enrich Description</h2>
+      <p>Evaluate and refine assets description for precision and clarity</p>
+    </div>
+
+    <div class="filter-row">
+      <input [(ngModel)]="searchText" placeholder="Search" />
+      <button (click)="load()">Filter</button>
+    </div>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Empire Id</th>
+          <th>Name</th>
+          <th>Original Description</th>
+          <th>Recommended Description</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let item of items">
+          <td>{{ item.empireId }}</td>
+          <td>{{ item.name }}</td>
+          <td>{{ item.originalDescription }}</td>
+          <td>{{ item.recommendedDescription || '-' }}</td>
+          <td>
+            <span class="status-pill">{{ item.status }}</span>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
